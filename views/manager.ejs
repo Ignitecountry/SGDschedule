@@ -1,0 +1,43 @@
+<%- include('partials/nav') %>
+
+<div class="page-header"><h1>Manager — Schedule</h1></div>
+
+<div class="card">
+  <h2>Add shift</h2>
+  <form action="/manager/shifts" method="post" class="form-grid">
+    <select name="userId" class="input" required>
+      <% users.forEach(u => { %><option value="<%= u.id %>"><%= u.name %> (<%= u.role %>)</option><% }) %>
+    </select>
+    <input type="date" name="date" class="input" required>
+    <input type="time" name="start_time" class="input" required>
+    <input type="time" name="end_time" class="input" required>
+    <button class="btn btn-primary">Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Add calendar event</h2>
+  <form action="/manager/events" method="post" class="form-grid">
+    <input name="title" placeholder="Event title" class="input" required>
+    <input type="date" name="date" class="input" required>
+    <input name="description" placeholder="Description" class="input">
+    <button class="btn btn-accent">Add event</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Shifts this week</h2>
+  <table class="table">
+    <thead><tr><th>Date</th><th>Person</th><th>Time</th><th></th></tr></thead>
+    <tbody>
+      <% shifts.forEach(s => { const u = users.find(x => x.id === s.user_id); %>
+        <tr>
+          <td><%= s.date %></td><td><%= u ? u.name : '' %></td><td><%= s.start_time %>–<%= s.end_time %></td>
+          <td class="right"><form action="/manager/shifts/<%= s.id %>/delete" method="post"><button class="btn-link danger">Delete</button></form></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>
