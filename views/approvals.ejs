@@ -1,0 +1,37 @@
+<%- include('partials/nav') %>
+
+<div class="page-header"><h1>Approvals</h1></div>
+
+<div class="card">
+  <h2>Time-off requests</h2>
+  <% if (timeOff.length === 0) { %><p class="muted">None pending.</p><% } %>
+  <ul class="status-list">
+    <% timeOff.forEach(t => { %>
+      <li>
+        <span><%= t.name %>: <%= t.start_date %> → <%= t.end_date %> — <%= t.reason || 'no reason' %></span>
+        <div class="row-actions">
+          <form action="/approvals/timeoff/<%= t.id %>/approve" method="post"><button class="btn btn-success btn-sm">Approve</button></form>
+          <form action="/approvals/timeoff/<%= t.id %>/deny" method="post"><button class="btn btn-danger btn-sm">Deny</button></form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Swap requests</h2>
+  <% if (swaps.length === 0) { %><p class="muted">None pending.</p><% } %>
+  <ul class="status-list">
+    <% swaps.forEach(s => { %>
+      <li>
+        <span><%= s.cname %> wants <%= s.rname %>'s shift: <%= s.date %> <%= s.start_time %>–<%= s.end_time %></span>
+        <div class="row-actions">
+          <form action="/approvals/swaps/<%= s.id %>/approve" method="post"><button class="btn btn-success btn-sm">Approve</button></form>
+          <form action="/approvals/swaps/<%= s.id %>/deny" method="post"><button class="btn btn-danger btn-sm">Deny</button></form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+
+<%- include('partials/footer') %>
