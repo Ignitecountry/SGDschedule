@@ -1,0 +1,14 @@
+<%- include('partials/nav') %>
+<div class="auth-card">
+  <h1>Sign in</h1>
+  <p class="muted">Pick a user to log in as (replace with real auth later).</p>
+  <form action="/login" method="post">
+    <select name="userId" class="input">
+      <% users.forEach(u => { %>
+        <option value="<%= u.id %>"><%= u.name %> — <%= u.role %></option>
+      <% }) %>
+    </select>
+    <button class="btn btn-primary btn-block">Log in</button>
+  </form>
+</div>
+<%- include('partials/footer') %>
